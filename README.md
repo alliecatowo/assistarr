@@ -1,5 +1,8 @@
 # Assistarr
 
+[![CI](https://github.com/alliecatowo/assistarr/actions/workflows/lint.yml/badge.svg)](https://github.com/alliecatowo/assistarr/actions/workflows/lint.yml)
+[![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)](#license)
+
 Chat with your self-hosted media stack. Ask in plain language and Assistarr calls real Radarr, Sonarr, Jellyfin, Jellyseerr and qBittorrent tools, shows what they did, and asks before it changes anything.
 
 **[Live demo](https://assistarr.vercel.app)** (a made-up library and a scripted assistant, nothing is saved) | **[Docs](https://alliecatowo.github.io/assistarr/)** | [Self-hosting](./SELF_HOSTING.md)
@@ -194,7 +197,11 @@ make health           # curl /api/health (requires running server)
 
 ## License
 
-This project is licensed under the Apache License 2.0 - see the [LICENSE](LICENSE) file for details.
+Licensed under either of [Apache License, Version 2.0](LICENSE-APACHE) or [MIT license](LICENSE-MIT) at your option.
+
+Unless you explicitly state otherwise, any contribution intentionally submitted for inclusion in this project by you, as defined in the Apache-2.0 license, shall be dual licensed as above, without any additional terms or conditions.
+
+Assistarr started from the [Vercel AI Chatbot](https://github.com/vercel/ai-chatbot) template (Copyright 2024 Vercel, Inc., Apache-2.0). Portions derived from it remain available under Apache-2.0; see [NOTICE](NOTICE).
 
 ---
 
