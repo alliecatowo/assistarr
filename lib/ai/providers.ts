@@ -2,6 +2,7 @@ import { createAnthropic } from "@ai-sdk/anthropic";
 import { createGateway, gateway } from "@ai-sdk/gateway";
 import { createGoogleGenerativeAI } from "@ai-sdk/google";
 import { createOpenAI } from "@ai-sdk/openai";
+import type { LanguageModelV4 } from "@ai-sdk/provider";
 import { createOpenRouter } from "@openrouter/ai-sdk-provider";
 import {
   customProvider,
@@ -119,15 +120,17 @@ function getModelFromUserConfig(modelId: string, config: UserAIConfig) {
     );
   }
 
+  // Every provider is callable with a model id, but TypeScript cannot call the union.
+  const createModel = provider as (id: string) => LanguageModelV4;
   switch (config.providerName) {
     case "openai":
     case "anthropic":
     case "google":
-      return provider(
+      return createModel(
         modelId.slice(NATIVE_PROVIDER_PREFIX[config.providerName].length)
       );
     default:
-      return provider(modelId);
+      return createModel(modelId);
   }
 }
 
