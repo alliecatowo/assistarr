@@ -19,6 +19,7 @@
       "!.next",
       "!ai-sdk",
       "!components/ui",
+      "!docs/public",
       "!lib/utils.ts",
       "!hooks/use-mobile.ts"
     ]
@@ -88,6 +89,16 @@
     }
   },
   "overrides": [
+    {
+      // Biome does not see template usage in Vue SFCs, and VitePress components are PascalCase
+      "includes": ["**/*.vue"],
+      "linter": {
+        "rules": {
+          "correctness": { "noUnusedVariables": "off" },
+          "style": { "useFilenamingConvention": "off" }
+        }
+      }
+    },
     {
       "includes": ["**/*.test.ts", "tests/**", "**/*.stories.tsx"],
       "linter": { "rules": { "suspicious": { "noConsole": "off" } } }
