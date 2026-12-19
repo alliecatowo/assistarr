@@ -7,7 +7,8 @@ import { loginAttemptAllowed, registrationAllowed } from "./auth-limit";
 
 describe("auth rate limits", () => {
   beforeEach(() => {
-    ip.value = `192.0.2.${Math.floor(Math.random() * 250)}`;
+    // Unique per test and per run: limiter state can outlive a single test.
+    ip.value = `test-ip-${crypto.randomUUID()}`;
   });
 
   it("locks out guessing against one account after 10 attempts", async () => {
@@ -19,7 +20,7 @@ describe("auth rate limits", () => {
     expect(results.filter(Boolean)).toHaveLength(10);
     expect(results.slice(10)).toEqual([false, false]);
     // a different account from a different client is unaffected
-    ip.value = "198.51.100.77";
+    ip.value = `other-ip-${crypto.randomUUID()}`;
     expect(
       await loginAttemptAllowed(`other-${Math.random()}@example.com`)
     ).toBe(true);
