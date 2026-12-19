@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { withBase } from "vitepress";
 
-const poster = (n: number) => withBase(`/posters/${String(n % 20).padStart(2, "0")}.svg`);
+const poster = (n: number) =>
+  withBase(`/posters/${String(n % 20).padStart(2, "0")}.svg`);
 const rows = [
   [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
   [10, 11, 12, 13, 14, 15, 16, 17, 18, 19],
@@ -9,14 +10,54 @@ const rows = [
 ];
 
 const shelf = [
-  { t: "Getting started", d: "Run it from source in a few commands.", href: "/guide/getting-started", p: 2 },
-  { t: "Self-hosting", d: "Docker Compose, Redis, Traefik, updating.", href: "/guide/self-hosting", p: 3 },
-  { t: "Configuration", d: "Every environment variable that matters.", href: "/guide/configuration", p: 11 },
-  { t: "Services", d: "Connect Radarr, Sonarr, Jellyfin and the rest.", href: "/guide/services", p: 1 },
-  { t: "How it works", d: "Chat, tools, approvals and the plugin system.", href: "/guide/how-it-works", p: 5 },
-  { t: "The demo", d: "What the public demo is, and is not.", href: "/guide/demo", p: 8 },
-  { t: "AI tools", d: "What the assistant can call, per service.", href: "/reference/tools", p: 16 },
-  { t: "Development", d: "Commands, layout, adding a service.", href: "/guide/development", p: 13 },
+  {
+    t: "Getting started",
+    d: "Run it from source in a few commands.",
+    href: "/guide/getting-started",
+    p: 2,
+  },
+  {
+    t: "Self-hosting",
+    d: "Docker Compose, Redis, Traefik, updating.",
+    href: "/guide/self-hosting",
+    p: 3,
+  },
+  {
+    t: "Configuration",
+    d: "Every environment variable that matters.",
+    href: "/guide/configuration",
+    p: 11,
+  },
+  {
+    t: "Services",
+    d: "Connect Radarr, Sonarr, Jellyfin and the rest.",
+    href: "/guide/services",
+    p: 1,
+  },
+  {
+    t: "How it works",
+    d: "Chat, tools, approvals and the plugin system.",
+    href: "/guide/how-it-works",
+    p: 5,
+  },
+  {
+    t: "The demo",
+    d: "What the public demo is, and is not.",
+    href: "/guide/demo",
+    p: 8,
+  },
+  {
+    t: "AI tools",
+    d: "What the assistant can call, per service.",
+    href: "/reference/tools",
+    p: 16,
+  },
+  {
+    t: "Development",
+    d: "Commands, layout, adding a service.",
+    href: "/guide/development",
+    p: 13,
+  },
 ];
 </script>
 
